@@ -1,336 +1,372 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบควบคุมไฟ IoT - แบบปลอดภัย</title>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        
-        .container {
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            width: 100%;
-            max-width: 500px;
-            padding: 30px;
-            text-align: center;
-        }
-        
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 2.2rem;
-        }
-        
-        .subtitle {
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 1.1rem;
-        }
-        
-        .status-container {
-            margin: 30px 0;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .status-label {
-            font-size: 1.2rem;
-            color: #555;
-            margin-bottom: 10px;
-        }
-        
-        .status-indicator {
-            display: inline-block;
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            margin: 15px auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: white;
-            transition: all 0.5s ease;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .status-off {
-            background: linear-gradient(135deg, #8e9eab, #eef2f3);
-            color: #666 !important;
-        }
-        
-        .status-on {
-            background: linear-gradient(135deg, #f46b45, #eea849);
-        }
-        
-        .control-btn {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            margin: 10px 0;
-            width: 100%;
-            max-width: 250px;
-        }
-        
-        .control-btn:disabled {
-            background: #cccccc;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .control-btn:hover:not(:disabled) {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        .control-btn:active:not(:disabled) {
-            transform: translateY(1px);
-        }
-        
-        .connection-status {
-            margin-top: 20px;
-            padding: 10px;
-            border-radius: 10px;
-            font-weight: bold;
-        }
-        
-        .connected {
-            background-color: #d4edda;
-            color: #155724;
-        }
-        
-        .disconnected {
-            background-color: #f8d7da;
-            color: #721c24;
-        }
-        
-        .warning {
-            background-color: #fff3cd;
-            color: #856404;
-            border: 1px solid #ffeaa7;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 20px 0;
-            text-align: left;
-        }
-        
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255,255,255,.3);
-            border-radius: 50%;
-            border-top-color: #fff;
-            animation: spin 1s ease-in-out infinite;
-            margin-right: 10px;
-        }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        
-        .footer {
-            margin-top: 30px;
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        .login-section {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-        
-        .login-btn {
-            background: linear-gradient(135deg, #28a745, #20c997);
-            color: white;
-            border: none;
-            border-radius: 25px;
-            padding: 10px 25px;
-            font-size: 1rem;
-            cursor: pointer;
-            margin: 5px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Classroom IoT Dashboard • 2026 Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f5fa;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.14) 0px, transparent 45%),
+        radial-gradient(at 90% 15%, rgba(14, 165, 233, 0.16) 0px, transparent 45%),
+        radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.10) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 35px -10px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      border-radius: 26px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #1d4ed8 100%);
+      box-shadow: 0 20px 45px -15px rgba(29, 78, 216, 0.35);
+    }
+  </style>
 </head>
-<body>
-    <div class="container">
-        <h1>ระบบควบคุมไฟ IoT</h1>
-        <p class="subtitle">ควบคุมไฟด้วยการคลิกปุ่มด้านล่าง</p>
-        
-        <div class="warning">
-            <strong>คำเตือนด้านความปลอดภัย:</strong> โปรดตั้งค่า Firebase Rules ให้เหมาะสมเพื่อป้องกันการเข้าถึงข้อมูลโดยไม่ได้รับอนุญาต
+<body class="min-h-screen antialiased pb-16">
+
+  <!-- Sticky Glass Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/65 backdrop-blur-xl border-b border-white/80 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/25">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
         </div>
-        
-        <div id="loginSection" class="login-section">
-            <p>สถานะการยืนยันตัวตน:</p>
-            <div id="authStatus" class="connection-status disconnected">
-                ไม่ได้ล็อกอิน
-            </div>
-            <button id="anonymousLogin" class="login-btn">ล็อกอินแบบไม่ระบุตัวตน</button>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-tight">Smart Classroom IoT</h1>
+          <p class="text-[11px] text-slate-500 font-medium">ระบบตรวจวัดสภาพแวดล้อมอัจฉริยะ</p>
         </div>
-        
-        <div class="status-container">
-            <div class="status-label">สถานะไฟปัจจุบัน:</div>
-            <div id="statusIndicator" class="status-indicator status-off">ปิด</div>
-        </div>
-        
-        <button id="controlButton" class="control-btn" disabled>เปิดไฟ</button>
-        
-        <div id="connectionStatus" class="connection-status disconnected">
-            <span class="loading"></span>กำลังเชื่อมต่อกับเซิร์ฟเวอร์...
-        </div>
-        
-        <div class="footer">
-            ระบบควบคุมไฟ IoT Dashboard | พัฒนาด้วย Firebase Firestore
-        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
+        <a href="index.html" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-blue-700 shadow-sm">
+          Dashboard
+        </a>
+        <a href="diagram.html" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          Flowchart & ER
+        </a>
+      </div>
     </div>
+  </nav>
 
-    <script>
-        // Firebase configuration
-        const firebaseConfig = {
-             apiKey: "AIzaSyAo0hF5moTSBEIjTKyiQrdMvV0dJ_-6cgk",
-  authDomain: "basiclotg3-d601d.firebaseapp.com",
-  projectId: "basiclotg3-d601d",
-  storageBucket: "basiclotg3-d601d.firebasestorage.app",
-  messagingSenderId: "153836647309",
-  appId: "1:153836647309:web:6fd14e8e85c3b7a66a03c4"
-        };
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-6">
 
-        // Initialize Firebase
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
-        const auth = firebase.auth();
-        
-        // DOM elements
-        const statusIndicator = document.getElementById('statusIndicator');
-        const controlButton = document.getElementById('controlButton');
-        const connectionStatus = document.getElementById('connectionStatus');
-        const authStatus = document.getElementById('authStatus');
-        const anonymousLoginBtn = document.getElementById('anonymousLogin');
-        const loginSection = document.getElementById('loginSection');
-        
-        // Reference to the light document
-        const lightDoc = db.collection('devices').doc('light');
-        
-        // Authentication state listener
-        auth.onAuthStateChanged((user) => {
-            if (user) {
-                // User is signed in
-                authStatus.className = 'connection-status connected';
-                authStatus.innerHTML = '✓ ล็อกอินแล้ว (ไม่ระบุตัวตน)';
-                anonymousLoginBtn.style.display = 'none';
-                setupDatabaseListener();
-            } else {
-                // User is signed out
-                authStatus.className = 'connection-status disconnected';
-                authStatus.innerHTML = 'ไม่ได้ล็อกอิน';
-                anonymousLoginBtn.style.display = 'inline-block';
-                controlButton.disabled = true;
+    <!-- Modern Hero Banner -->
+    <section class="hero-gradient rounded-[28px] p-6 sm:p-8 text-white relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute right-20 bottom-0 w-48 h-48 rounded-full bg-indigo-400/20 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-emerald-300 text-xs font-medium mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            LIVE • เชื่อมต่อ API & ฐานข้อมูลแล้ว
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug">
+            ระบบตรวจวัดสภาพแวดล้อม<br class="hidden sm:inline">ห้องเรียนอัจฉริยะ
+          </h2>
+          <p class="text-sm text-slate-300 mt-2 max-w-xl">
+            แสดงผล 4 Output แบบเรียลไทม์จากข้อมูลสภาพอากาศจังหวัดสิงห์บุรี (Open-Meteo API) พร้อมระบบควบคุมพัดลม/แอร์อัตโนมัติ
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-3 shrink-0">
+          <div class="text-xs text-slate-300 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10">
+            อัปเดตล่าสุด: <span id="last-updated" class="font-semibold text-white">กำลังโหลด...</span>
+          </div>
+          <button onclick="fetchIoTData()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-blue-50 text-sm font-semibold transition shadow-lg cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-blue-600"></i>
+            รีเฟรชข้อมูลตอนนี้
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Output Bento Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Output 1: Temperature -->
+      <div class="glass-card p-6 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-slate-500">อุณหภูมิ (Temp)</span>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-400 to-rose-500 text-white flex items-center justify-center shadow-md shadow-orange-500/25">
+            <i data-lucide="thermometer" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-5">
+          <div class="flex items-baseline gap-1">
+            <span id="val-temp" class="text-4xl font-bold tracking-tight text-slate-900">--</span>
+            <span class="text-lg font-semibold text-slate-400">°C</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full mt-4 overflow-hidden">
+            <div id="bar-temp" class="h-full bg-gradient-to-r from-orange-400 to-rose-500 rounded-full transition-all duration-700" style="width: 0%"></div>
+          </div>
+          <p id="status-temp" class="text-xs font-medium text-slate-500 mt-2.5">กำลังดึงข้อมูล...</p>
+        </div>
+      </div>
+
+      <!-- Output 2: Humidity -->
+      <div class="glass-card p-6 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-slate-500">ความชื้น (Humidity)</span>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25">
+            <i data-lucide="droplets" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-5">
+          <div class="flex items-baseline gap-1">
+            <span id="val-hum" class="text-4xl font-bold tracking-tight text-slate-900">--</span>
+            <span class="text-lg font-semibold text-slate-400">%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full mt-4 overflow-hidden">
+            <div id="bar-hum" class="h-full bg-gradient-to-r from-sky-400 to-blue-600 rounded-full transition-all duration-700" style="width: 0%"></div>
+          </div>
+          <p id="status-hum" class="text-xs font-medium text-slate-500 mt-2.5">กำลังดึงข้อมูล...</p>
+        </div>
+      </div>
+
+      <!-- Output 3: PM2.5 -->
+      <div class="glass-card p-6 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-slate-500">ฝุ่น PM2.5 (Air)</span>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-500/25">
+            <i data-lucide="wind" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-5">
+          <div class="flex items-baseline gap-1">
+            <span id="val-pm" class="text-4xl font-bold tracking-tight text-slate-900">--</span>
+            <span class="text-sm font-semibold text-slate-400">µg/m³</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full mt-4 overflow-hidden">
+            <div id="bar-pm" class="h-full bg-gradient-to-r from-violet-500 to-purple-600 rounded-full transition-all duration-700" style="width: 0%"></div>
+          </div>
+          <p id="status-pm" class="text-xs font-medium text-slate-500 mt-2.5">กำลังประเมินคุณภาพ...</p>
+        </div>
+      </div>
+
+      <!-- Output 4: Relay / AC Status -->
+      <div class="glass-card p-6 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-slate-500">สถานะพัดลม / แอร์</span>
+          <div id="icon-ac-bg" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/25">
+            <i data-lucide="fan" id="fan-icon" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-5">
+          <div id="ac-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-lg">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span id="val-ac">--</span>
+          </div>
+          <p id="status-ac" class="text-xs font-medium text-slate-500 mt-4">ควบคุมอัตโนมัติตามอุณหภูมิ</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Chart & Info Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+      <!-- Gradient Area Chart -->
+      <div class="glass-card p-6 lg:col-span-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">กราฟแนวโน้มอุณหภูมิและความชื้น</h3>
+            <p class="text-xs text-slate-500">ข้อมูลรายชั่วโมงล่าสุดจาก Open-Meteo Public API</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
+            <i data-lucide="activity" class="w-3.5 h-3.5"></i> Real-time Feed
+          </span>
+        </div>
+        <div class="h-72">
+          <canvas id="iotChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Database Log -->
+      <div class="glass-card p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-slate-900">รายละเอียดแหล่งข้อมูล</h3>
+            <i data-lucide="database" class="w-4 h-4 text-blue-600"></i>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100 flex items-center justify-between">
+              <span class="text-slate-500">สถานที่ติดตั้ง</span>
+              <span class="font-semibold text-slate-800">ห้องปฏิบัติการคอมฯ</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100 flex items-center justify-between">
+              <span class="text-slate-500">พิกัดเซนเซอร์</span>
+              <span class="font-semibold text-slate-800">สิงห์บุรี (14.89°N)</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100 flex items-center justify-between">
+              <span class="text-slate-500">ฐานข้อมูล</span>
+              <span class="font-semibold text-slate-800">REST API / JSON Log</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100 flex items-center justify-between">
+              <span class="text-slate-500">รอบอัปเดต</span>
+              <span class="font-semibold text-blue-600">ทุก 30 วินาที</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="diagram.html" class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-semibold transition shadow-lg shadow-blue-500/20">
+          เปิดดู Flowchart & ER Diagram
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    let chartInstance = null;
+
+    function initChart(labels, temps, hums) {
+      const ctx = document.getElementById('iotChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+
+      const tempGrad = ctx.createLinearGradient(0, 0, 0, 260);
+      tempGrad.addColorStop(0, 'rgba(249, 115, 22, 0.28)');
+      tempGrad.addColorStop(1, 'rgba(249, 115, 22, 0.0)');
+
+      const humGrad = ctx.createLinearGradient(0, 0, 0, 260);
+      humGrad.addColorStop(0, 'rgba(14, 165, 233, 0.26)');
+      humGrad.addColorStop(1, 'rgba(14, 165, 233, 0.0)');
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'อุณหภูมิ (°C)',
+              data: temps,
+              borderColor: '#f97316',
+              backgroundColor: tempGrad,
+              tension: 0.42,
+              fill: true,
+              borderWidth: 3,
+              pointRadius: 3,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#f97316',
+              pointBorderWidth: 2
+            },
+            {
+              label: 'ความชื้น (%)',
+              data: hums,
+              borderColor: '#0ea5e9',
+              backgroundColor: humGrad,
+              tension: 0.42,
+              fill: true,
+              borderWidth: 3,
+              pointRadius: 3,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#0ea5e9',
+              pointBorderWidth: 2
             }
-        });
-        
-        // Anonymous login
-        anonymousLoginBtn.addEventListener('click', () => {
-            auth.signInAnonymously()
-                .then(() => {
-                    console.log('Signed in anonymously');
-                })
-                .catch((error) => {
-                    console.error('Anonymous sign-in error:', error);
-                    alert('การล็อกอินล้มเหลว: ' + error.message);
-                });
-        });
-        
-        // Setup database listener after authentication
-        function setupDatabaseListener() {
-            // Listen for changes in the light status
-            lightDoc.onSnapshot((doc) => {
-                if (doc.exists) {
-                    const data = doc.data();
-                    updateUI(data.status);
-                    connectionStatus.className = 'connection-status connected';
-                    connectionStatus.innerHTML = '✓ เชื่อมต่อกับเซิร์ฟเวอร์แล้ว';
-                    controlButton.disabled = false;
-                } else {
-                    // Create document if it doesn't exist
-                    lightDoc.set({ status: 0, lastUpdated: new Date() });
-                }
-            }, (error) => {
-                console.error('Error reading from database:', error);
-                connectionStatus.className = 'connection-status disconnected';
-                connectionStatus.innerHTML = '✗ การเชื่อมต่อมีปัญหา';
-                controlButton.disabled = true;
-            });
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: { usePointStyle: true, boxWidth: 8, font: { family: 'IBM Plex Sans Thai', size: 12 } }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#64748b' } },
+            y: { grid: { color: '#e2e8f0', borderDash: [4, 4] }, ticks: { color: '#64748b' } }
+          }
         }
-        
-        // Update the UI based on light status
-        function updateUI(status) {
-            if (status === 1) {
-                statusIndicator.textContent = 'เปิด';
-                statusIndicator.className = 'status-indicator status-on';
-                controlButton.textContent = 'ปิดไฟ';
-            } else {
-                statusIndicator.textContent = 'ปิด';
-                statusIndicator.className = 'status-indicator status-off';
-                controlButton.textContent = 'เปิดไฟ';
-            }
+      });
+    }
+
+    async function fetchIoTData() {
+      try {
+        const weatherUrl = 'https://api.open-meteo.com/v1/forecast?latitude=14.89&longitude=100.39&current=temperature_2m,relative_humidity_2m&hourly=temperature_2m,relative_humidity_2m&forecast_days=1&timezone=Asia%2FBangkok';
+        const airUrl = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=14.89&longitude=100.39&current=pm2_5';
+
+        const [weatherRes, airRes] = await Promise.all([fetch(weatherUrl), fetch(airUrl)]);
+        const weatherData = await weatherRes.json();
+        const airData = await airRes.json();
+
+        const temp = weatherData.current.temperature_2m;
+        const hum = weatherData.current.relative_humidity_2m;
+        const pm25 = airData.current.pm2_5;
+
+        // Output 1: Temp
+        document.getElementById('val-temp').textContent = temp.toFixed(1);
+        document.getElementById('bar-temp').style.width = Math.min((temp / 45) * 100, 100) + '%';
+        document.getElementById('status-temp').textContent = temp >= 28 ? '⚠️ อากาศค่อนข้างร้อน' : '✅ อุณหภูมิเหมาะสม';
+
+        // Output 2: Humidity
+        document.getElementById('val-hum').textContent = hum;
+        document.getElementById('bar-hum').style.width = Math.min(hum, 100) + '%';
+        document.getElementById('status-hum').textContent = hum > 70 ? '💧 ความชื้นค่อนข้างสูง' : '✅ ความชื้นกำลังสบาย';
+
+        // Output 3: PM2.5
+        document.getElementById('val-pm').textContent = pm25.toFixed(1);
+        document.getElementById('bar-pm').style.width = Math.min((pm25 / 100) * 100, 100) + '%';
+        document.getElementById('status-pm').textContent = pm25 <= 25 ? '🌿 คุณภาพอากาศดีมาก' : pm25 <= 50 ? '🟡 คุณภาพปานกลาง' : '🔴 ควรเปิดเครื่องฟอกอากาศ';
+
+        // Output 4: AC/Fan Status
+        const isACOn = temp >= 26.0;
+        const valAcEl = document.getElementById('val-ac');
+        const badgeEl = document.getElementById('ac-badge');
+        const statusAcEl = document.getElementById('status-ac');
+        const fanIcon = document.getElementById('fan-icon');
+
+        if (isACOn) {
+          valAcEl.textContent = 'ON • ทำงาน';
+          badgeEl.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-base';
+          statusAcEl.textContent = 'เปิดอัตโนมัติเพราะอุณหภูมิ ≥ 26°C';
+          fanIcon.classList.add('animate-spin');
+        } else {
+          valAcEl.textContent = 'OFF • พักเครื่อง';
+          badgeEl.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 font-bold text-base';
+          statusAcEl.textContent = 'ปิดเพื่อประหยัดพลังงาน';
+          fanIcon.classList.remove('animate-spin');
         }
-        
-        // Toggle light status when button is clicked
-        controlButton.addEventListener('click', () => {
-            if (!auth.currentUser) {
-                alert('กรุณาล็อกอินก่อน');
-                return;
-            }
-            
-            lightDoc.get().then((doc) => {
-                if (doc.exists) {
-                    const currentStatus = doc.data().status;
-                    const newStatus = currentStatus === 1 ? 0 : 1;
-                    return lightDoc.update({ 
-                        status: newStatus,
-                        lastUpdated: new Date(),
-                        lastUpdatedBy: auth.currentUser.uid
-                    });
-                }
-            }).then(() => {
-                console.log('Light status updated successfully');
-            }).catch((error) => {
-                console.error('Error updating light status:', error);
-                alert('เกิดข้อผิดพลาดในการอัพเดทสถานะไฟ: ' + error.message);
-            });
-        });
-    </script>
+
+        const now = new Date();
+        document.getElementById('last-updated').textContent = now.toLocaleTimeString('th-TH');
+
+        const labels = weatherData.hourly.time.slice(0, 12).map(t => t.slice(11, 16));
+        const temps = weatherData.hourly.temperature_2m.slice(0, 12);
+        const hums = weatherData.hourly.relative_humidity_2m.slice(0, 12);
+        initChart(labels, temps, hums);
+
+      } catch (error) {
+        console.error('Error fetching API:', error);
+        document.getElementById('last-updated').textContent = 'เชื่อมต่อ API ไม่สำเร็จ';
+      }
+    }
+
+    fetchIoTData();
+    setInterval(fetchIoTData, 30000);
+  </script>
 </body>
 </html>

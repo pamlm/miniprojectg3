@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flowchart & ER Diagram • Smart Classroom IoT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#eff6ff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#60a5fa',
+        lineColor: '#64748b',
+        secondaryColor: '#ecfdf5',
+        tertiaryColor: '#f8fafc',
+        fontFamily: 'IBM Plex Sans Thai, sans-serif'
+      }
+    });
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f5fa;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.14) 0px, transparent 45%),
+        radial-gradient(at 90% 15%, rgba(14, 165, 233, 0.16) 0px, transparent 45%),
+        radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.10) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 35px -10px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      border-radius: 26px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-card:hover {
+      box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #1d4ed8 100%);
+      box-shadow: 0 20px 45px -15px rgba(29, 78, 216, 0.35);
+    }
+    .diagram-canvas {
+      transition: transform 0.2s ease;
+      transform-origin: top center;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-16">
+
+  <!-- Sticky Glass Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/65 backdrop-blur-xl border-b border-white/80 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/25">
+          <i data-lucide="git-branch" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-tight">Smart Classroom IoT</h1>
+          <p class="text-[11px] text-slate-500 font-medium">งานที่ 2 • Flowchart & ER Diagram</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
+        <a href="index.html" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          Dashboard
+        </a>
+        <a href="diagram.html" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-blue-700 shadow-sm">
+          Flowchart & ER
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-6">
+
+    <!-- Modern Hero Banner -->
+    <section class="hero-gradient rounded-[28px] p-6 sm:p-8 text-white relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute right-20 bottom-0 w-48 h-48 rounded-full bg-indigo-400/20 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-sky-200 text-xs font-medium mb-3">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            ARCHITECTURE & DATABASE • MERMAID 2026
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug">
+            Flowchart & ER Diagram<br class="hidden sm:inline">ระบบตรวจวัดสภาพแวดล้อมห้องเรียน
+          </h2>
+          <p class="text-sm text-slate-300 mt-2 max-w-xl">
+            แสดงลำดับการประมวลผลข้อมูลจาก Open-Meteo API, การควบคุมพัดลม/แอร์อัตโนมัติ และโครงสร้างความสัมพันธ์ตารางในฐานข้อมูล
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a href="#flowchart-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/15 text-white text-sm font-medium transition">
+            <i data-lucide="workflow" class="w-4 h-4"></i>
+            Flowchart
+          </a>
+          <a href="#er-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-blue-50 text-sm font-semibold transition shadow-lg">
+            <i data-lucide="database" class="w-4 h-4 text-blue-600"></i>
+            ER Diagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Flowchart -->
+    <section id="flowchart-section" class="glass-card p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25">
+            <i data-lucide="workflow" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">1. Flowchart การทำงานของระบบ</h3>
+            <p class="text-xs text-slate-500">ลำดับการดึง API บันทึก Log และตรวจสอบเงื่อนไข Relay อัตโนมัติ</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200/70 self-start sm:self-auto">
+          <button onclick="zoomDiagram('flow', -0.15)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition cursor-pointer" title="ย่อ">
+            <i data-lucide="zoom-out" class="w-4 h-4"></i>
+          </button>
+          <span id="zoom-flow-label" class="px-2 text-xs font-semibold text-slate-700">100%</span>
+          <button onclick="zoomDiagram('flow', 0.15)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition cursor-pointer" title="ขยาย">
+            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+          </button>
+          <button onclick="copySource('flow', this)" class="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm hover:bg-blue-50 transition cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-blue-600"></i>
+            <span>คัดลอกโค้ด</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto bg-white/90 rounded-2xl p-6 border border-slate-200/70 flex justify-center">
+        <div id="flow-wrap" class="diagram-canvas">
+          <pre id="flow-source" class="mermaid">
+flowchart TD
+    A([เริ่มต้นระบบ / Start]) --> B[ดึงค่าจาก API / เซนเซอร์<br/>Temp, Humidity, PM2.5]
+    B --> C[บันทึกลงฐานข้อมูล<br/>ตาราง Sensor_Logs]
+    C --> D{ตรวจสอบอุณหภูมิ<br/>Temp >= 26°C ?}
+    D -- ใช่ --> E[สั่งเปิดพัดลม / แอร์<br/>Relay Status = ON]
+    D -- ไม่ใช่ --> F[สั่งปิดพัดลม / แอร์<br/>Relay Status = OFF]
+    E --> G[อัปเดตสถานะในตาราง Devices]
+    F --> G
+    G --> H[ส่งข้อมูลผ่าน REST API<br/>แสดงผล 4 Output บนหน้า Dashboard]
+    H --> I[รอ 30 วินาที]
+    I --> B
+          </pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: ER Diagram -->
+    <section id="er-section" class="glass-card p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/25">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">2. ER Diagram โครงสร้างฐานข้อมูล</h3>
+            <p class="text-xs text-slate-500">ความสัมพันธ์ระหว่างตาราง ROOMS, DEVICES, SENSOR_LOGS และ ALERTS</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200/70 self-start sm:self-auto">
+          <button onclick="zoomDiagram('er', -0.15)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition cursor-pointer" title="ย่อ">
+            <i data-lucide="zoom-out" class="w-4 h-4"></i>
+          </button>
+          <span id="zoom-er-label" class="px-2 text-xs font-semibold text-slate-700">100%</span>
+          <button onclick="zoomDiagram('er', 0.15)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition cursor-pointer" title="ขยาย">
+            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+          </button>
+          <button onclick="copySource('er', this)" class="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm hover:bg-emerald-50 transition cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span>คัดลอกโค้ด</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto bg-white/90 rounded-2xl p-6 border border-slate-200/70 flex justify-center">
+        <div id="er-wrap" class="diagram-canvas">
+          <pre id="er-source" class="mermaid">
+erDiagram
+    ROOMS ||--o{ DEVICES : "contains"
+    DEVICES ||--o{ SENSOR_LOGS : "records"
+    DEVICES ||--o{ ALERTS : "triggers"
+
+    ROOMS {
+        int room_id PK
+        string room_name
+        string building
+    }
+
+    DEVICES {
+        int device_id PK
+        int room_id FK
+        string device_name
+        string relay_status
+        datetime updated_at
+    }
+
+    SENSOR_LOGS {
+        int log_id PK
+        int device_id FK
+        float temperature
+        float humidity
+        float pm25
+        datetime recorded_at
+    }
+
+    ALERTS {
+        int alert_id PK
+        int device_id FK
+        string message
+        string severity
+        datetime created_at
+    }
+          </pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Credit -->
+    <footer class="glass-card px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>จัดทำโดย <strong class="text-slate-800">ณัฐญา สมงาม</strong> • รหัสนักศึกษา <strong class="text-slate-800">69319090006</strong></span>
+      <a href="index.html" class="text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-1">
+        กลับไปหน้า IoT Dashboard <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      </a>
+    </footer>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    const scales = { flow: 1, er: 1 };
+
+    function zoomDiagram(key, delta) {
+      scales[key] = Math.min(1.6, Math.max(0.65, +(scales[key] + delta).toFixed(2)));
+      const wrap = document.getElementById(`${key}-wrap`);
+      const label = document.getElementById(`zoom-${key}-label`);
+      wrap.style.transform = `scale(${scales[key]})`;
+      label.textContent = `${Math.round(scales[key] * 100)}%`;
+    }
+
+    async function copySource(key, btn) {
+      const el = document.getElementById(`${key}-source`);
+      const text = el.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        const span = btn.querySelector('span');
+        const old = span.textContent;
+        span.textContent = 'คัดลอกแล้ว!';
+        setTimeout(() => { span.textContent = old; }, 1600);
+      } catch (e) {
+        console.error('Copy failed:', e);
+      }
+    }
+  </script>
+</body>
+</html>
